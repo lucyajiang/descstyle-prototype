@@ -1005,12 +1005,12 @@ const CONFIG = {
   PROXY_URL: "",             // optional separate proxy; ignored when the above is true
 
   /* --- Study database: the Apps Script /exec URL --- */
-  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxOZm8GCXKv74tMQB0eedqp0-QRaKxHuZHGl9h0C8bZIsKAjxNyeT3qYtA5ZxhlHppD/exec",
+  APPS_SCRIPT_URL: "",
   /* Must match SHARED_SECRET in the Apps Script exactly. It travels in this
      public file, so it stops someone who finds the /exec URL in a log or a
      referrer header — not someone reading the page source. The spending cap on
      a project-scoped key is what actually bounds the damage. */
-  SHARED_SECRET: "descstyle-tKm4mdyMfBSMJ0tWp7ZhfGYOfP5Q",
+  SHARED_SECRET: "",
   /* Only meaningful inside an artifact host. Left FALSE deliberately: true
      writes to storage shared with every user of the artifact, and these are
      photos taken inside participants' homes. */
@@ -2554,9 +2554,6 @@ function readAloud(rec, btn, auto){
 
 function setPreferred(rec){
   if (!rec) return;
-  /* Ludoi pressed this several times because nothing said it had worked. Each
-     press used to file another preference row. Say it is already saved and
-     stop, so repeated presses reassure rather than pollute the Events tab. */
   if (rec.preferred){
     announce("Already saved. Version " + rec.generationIndex +
              " is the description you prefer.");
